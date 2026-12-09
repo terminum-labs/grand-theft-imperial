@@ -1,0 +1,2978 @@
+{
+  "name": "Imperial College London \u2014 South Kensington (SW7)",
+  "roadY": 0.185,
+  "colliders": [
+    {
+      "minX": -7.8,
+      "maxX": 7.8,
+      "minY": 0.0,
+      "maxY": 87.0,
+      "minZ": -15.8,
+      "maxZ": -0.2,
+      "tag": "queens_tower"
+    },
+    {
+      "minX": -117.5,
+      "maxX": -74.5,
+      "minY": 0.0,
+      "maxY": 23.0,
+      "minZ": -78.5,
+      "maxZ": 14.5,
+      "tag": "sherfield"
+    },
+    {
+      "minX": -100.5,
+      "maxX": -43.5,
+      "minY": 0.0,
+      "maxY": 20.0,
+      "minZ": 16.5,
+      "maxZ": 39.5,
+      "tag": "library"
+    },
+    {
+      "minX": 78.5,
+      "maxX": 133.5,
+      "minY": 0.0,
+      "maxY": 55.0,
+      "minZ": -69.5,
+      "maxZ": 13.5,
+      "tag": "city_guilds"
+    },
+    {
+      "minX": 104.5,
+      "maxX": 139.5,
+      "minY": 0.0,
+      "maxY": 20.0,
+      "minZ": 14.5,
+      "maxZ": 49.5,
+      "tag": "business_school"
+    },
+    {
+      "minX": -14.0,
+      "maxX": 106.0,
+      "minY": 0.0,
+      "maxY": 28.0,
+      "minZ": -123.0,
+      "maxZ": -85.0,
+      "tag": "rsm"
+    },
+    {
+      "minX": -125.5,
+      "maxX": -58.5,
+      "minY": 0.0,
+      "maxY": 23.0,
+      "minZ": 72.5,
+      "maxZ": 111.5,
+      "tag": "saf_building"
+    },
+    {
+      "minX": -164.5,
+      "maxX": -119.5,
+      "minY": 0.0,
+      "maxY": 29.0,
+      "minZ": 104.5,
+      "maxZ": 179.5,
+      "tag": "huxley_blackett"
+    },
+    {
+      "minX": 37.5,
+      "maxX": 134.5,
+      "minY": 0.0,
+      "maxY": 25.0,
+      "minZ": 76.5,
+      "maxZ": 115.5,
+      "tag": "skempton"
+    },
+    {
+      "minX": -147.25,
+      "maxX": -108.75,
+      "minY": 0.0,
+      "maxY": 20.0,
+      "minZ": -162.25,
+      "maxZ": -147.75,
+      "tag": "beit_quad"
+    },
+    {
+      "minX": -95.25,
+      "maxX": -56.75,
+      "minY": 0.0,
+      "maxY": 20.0,
+      "minZ": -162.25,
+      "maxZ": -147.75,
+      "tag": "beit_quad"
+    },
+    {
+      "minX": -147.25,
+      "maxX": -132.75,
+      "minY": 0.0,
+      "maxY": 20.0,
+      "minZ": -222.25,
+      "maxZ": -157.75,
+      "tag": "beit_quad"
+    },
+    {
+      "minX": -71.25,
+      "maxX": -56.75,
+      "minY": 0.0,
+      "maxY": 20.0,
+      "minZ": -222.25,
+      "maxZ": -157.75,
+      "tag": "beit_quad"
+    },
+    {
+      "minX": -146.25,
+      "maxX": -57.75,
+      "minY": 0.0,
+      "maxY": 23.0,
+      "minZ": -225.25,
+      "maxZ": -210.75,
+      "tag": "beit_quad"
+    },
+    {
+      "minX": -16.5,
+      "maxX": 72.5,
+      "minY": 0.0,
+      "maxY": 34.0,
+      "minZ": -203.5,
+      "maxZ": -168.5,
+      "tag": "rcm"
+    },
+    {
+      "minX": 3.21,
+      "maxX": 12.21,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": -307.85,
+      "maxZ": -298.85,
+      "tag": "royal_albert_hall"
+    },
+    {
+      "minX": -0.68,
+      "maxX": 8.32,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": -318.03,
+      "maxZ": -309.03,
+      "tag": "royal_albert_hall"
+    },
+    {
+      "minX": -8.07,
+      "maxX": 0.93,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": -326.68,
+      "maxZ": -317.68,
+      "tag": "royal_albert_hall"
+    },
+    {
+      "minX": -18.25,
+      "maxX": -9.25,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": -332.97,
+      "maxZ": -323.97,
+      "tag": "royal_albert_hall"
+    },
+    {
+      "minX": -30.21,
+      "maxX": -21.21,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": -336.28,
+      "maxZ": -327.28,
+      "tag": "royal_albert_hall"
+    },
+    {
+      "minX": -42.79,
+      "maxX": -33.79,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": -336.28,
+      "maxZ": -327.28,
+      "tag": "royal_albert_hall"
+    },
+    {
+      "minX": -54.75,
+      "maxX": -45.75,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": -332.97,
+      "maxZ": -323.97,
+      "tag": "royal_albert_hall"
+    },
+    {
+      "minX": -64.93,
+      "maxX": -55.93,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": -326.68,
+      "maxZ": -317.68,
+      "tag": "royal_albert_hall"
+    },
+    {
+      "minX": -72.32,
+      "maxX": -63.32,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": -318.03,
+      "maxZ": -309.03,
+      "tag": "royal_albert_hall"
+    },
+    {
+      "minX": -76.21,
+      "maxX": -67.21,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": -307.85,
+      "maxZ": -298.85,
+      "tag": "royal_albert_hall"
+    },
+    {
+      "minX": -76.21,
+      "maxX": -67.21,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": -297.15,
+      "maxZ": -288.15,
+      "tag": "royal_albert_hall"
+    },
+    {
+      "minX": -72.32,
+      "maxX": -63.32,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": -286.97,
+      "maxZ": -277.97,
+      "tag": "royal_albert_hall"
+    },
+    {
+      "minX": -64.93,
+      "maxX": -55.93,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": -278.32,
+      "maxZ": -269.32,
+      "tag": "royal_albert_hall"
+    },
+    {
+      "minX": -54.75,
+      "maxX": -45.75,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": -272.03,
+      "maxZ": -263.03,
+      "tag": "royal_albert_hall"
+    },
+    {
+      "minX": -18.25,
+      "maxX": -9.25,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": -272.03,
+      "maxZ": -263.03,
+      "tag": "royal_albert_hall"
+    },
+    {
+      "minX": -8.07,
+      "maxX": 0.93,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": -278.32,
+      "maxZ": -269.32,
+      "tag": "royal_albert_hall"
+    },
+    {
+      "minX": -0.68,
+      "maxX": 8.32,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": -286.97,
+      "maxZ": -277.97,
+      "tag": "royal_albert_hall"
+    },
+    {
+      "minX": 3.21,
+      "maxX": 12.21,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": -297.15,
+      "maxZ": -288.15,
+      "tag": "royal_albert_hall"
+    },
+    {
+      "minX": -160.5,
+      "maxX": -103.5,
+      "minY": 0.0,
+      "maxY": 30.0,
+      "minZ": -341.5,
+      "maxZ": -266.5,
+      "tag": "albert_court"
+    },
+    {
+      "minX": 53.5,
+      "maxX": 130.5,
+      "minY": 0.0,
+      "maxY": 28.0,
+      "minZ": -338.5,
+      "maxZ": -265.5,
+      "tag": "rgs_mansion"
+    },
+    {
+      "minX": -45.25,
+      "maxX": -18.75,
+      "minY": 0.0,
+      "maxY": 54.0,
+      "minZ": -465.25,
+      "maxZ": -438.75,
+      "tag": "albert_memorial"
+    },
+    {
+      "minX": -89.0,
+      "maxX": -5.0,
+      "minY": 0.0,
+      "maxY": 58.0,
+      "minZ": 180.0,
+      "maxZ": 248.0,
+      "tag": "nhm"
+    },
+    {
+      "minX": 29.0,
+      "maxX": 113.0,
+      "minY": 0.0,
+      "maxY": 58.0,
+      "minZ": 180.0,
+      "maxZ": 248.0,
+      "tag": "nhm"
+    },
+    {
+      "minX": -65.0,
+      "maxX": 89.0,
+      "minY": 0.0,
+      "maxY": 24.0,
+      "minZ": 158.0,
+      "maxZ": 182.0,
+      "tag": "nhm"
+    },
+    {
+      "minX": 188.0,
+      "maxX": 328.0,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": 38.0,
+      "maxZ": 138.0,
+      "tag": "science_museum"
+    },
+    {
+      "minX": 191.0,
+      "maxX": 333.0,
+      "minY": 0.0,
+      "maxY": 52.0,
+      "minZ": 165.0,
+      "maxZ": 285.0,
+      "tag": "va_museum"
+    },
+    {
+      "minX": 181.75,
+      "maxX": 206.25,
+      "minY": 0.0,
+      "maxY": 8.0,
+      "minZ": -18.2,
+      "maxZ": -16.6,
+      "tag": "customs_garage"
+    },
+    {
+      "minX": 181.75,
+      "maxX": 206.25,
+      "minY": 0.0,
+      "maxY": 8.0,
+      "minZ": 0.6,
+      "maxZ": 2.2,
+      "tag": "customs_garage"
+    },
+    {
+      "minX": 205.1,
+      "maxX": 206.9,
+      "minY": 0.0,
+      "maxY": 8.0,
+      "minZ": -18.0,
+      "maxZ": 2.0,
+      "tag": "customs_garage"
+    },
+    {
+      "minX": 193.5,
+      "maxX": 322.5,
+      "minY": 0.0,
+      "maxY": 26.0,
+      "minZ": -283.5,
+      "maxZ": -164.5,
+      "tag": "south_ken_mansion"
+    },
+    {
+      "minX": -342.5,
+      "maxX": -207.5,
+      "minY": 0.0,
+      "maxY": 25.0,
+      "minZ": 161.5,
+      "maxZ": 258.5,
+      "tag": "queens_gate_mansion"
+    },
+    {
+      "minX": -342.5,
+      "maxX": -207.5,
+      "minY": 0.0,
+      "maxY": 25.0,
+      "minZ": 21.5,
+      "maxZ": 118.5,
+      "tag": "queens_gate_mansion"
+    },
+    {
+      "minX": -342.5,
+      "maxX": -207.5,
+      "minY": 0.0,
+      "maxY": 28.0,
+      "minZ": -103.5,
+      "maxZ": -6.5,
+      "tag": "queens_gate_mansion"
+    },
+    {
+      "minX": -342.5,
+      "maxX": -207.5,
+      "minY": 0.0,
+      "maxY": 28.0,
+      "minZ": -273.5,
+      "maxZ": -176.5,
+      "tag": "queens_gate_mansion"
+    },
+    {
+      "minX": -342.5,
+      "maxX": -207.5,
+      "minY": 0.0,
+      "maxY": 28.0,
+      "minZ": -373.5,
+      "maxZ": -276.5,
+      "tag": "queens_gate_mansion"
+    },
+    {
+      "minX": -130.5,
+      "maxX": -19.5,
+      "minY": 0.0,
+      "maxY": 20.0,
+      "minZ": 328.5,
+      "maxZ": 371.5,
+      "tag": "south_ken_shops"
+    },
+    {
+      "minX": -0.5,
+      "maxX": 110.5,
+      "minY": 0.0,
+      "maxY": 20.0,
+      "minZ": 328.5,
+      "maxZ": 371.5,
+      "tag": "south_ken_shops"
+    },
+    {
+      "minX": 209.5,
+      "maxX": 320.5,
+      "minY": 0.0,
+      "maxY": 20.0,
+      "minZ": 328.5,
+      "maxZ": 371.5,
+      "tag": "south_ken_shops"
+    }
+  ],
+  "roads": [
+    {
+      "name": "Gloucester Road",
+      "x0": -380,
+      "z0": 305,
+      "x1": -380,
+      "z1": -380,
+      "width": 14.0,
+      "lanes": 2,
+      "exhibition": false
+    },
+    {
+      "name": "Queen's Gate",
+      "x0": -185,
+      "z0": 380,
+      "x1": -185,
+      "z1": -380,
+      "width": 18.0,
+      "lanes": 4,
+      "exhibition": false
+    },
+    {
+      "name": "Exhibition Road",
+      "x0": 165,
+      "z0": 400,
+      "x1": 165,
+      "z1": -380,
+      "width": 22.0,
+      "lanes": 4,
+      "exhibition": true
+    },
+    {
+      "name": "Prince's Gate East",
+      "x0": 360,
+      "z0": 380,
+      "x1": 360,
+      "z1": -380,
+      "width": 14.0,
+      "lanes": 2,
+      "exhibition": false
+    },
+    {
+      "name": "Kensington Gore (Hyde Park)",
+      "x0": -420,
+      "z0": -380,
+      "x1": 420,
+      "z1": -380,
+      "width": 20.0,
+      "lanes": 4,
+      "exhibition": false
+    },
+    {
+      "name": "Prince Consort Road",
+      "x0": -380,
+      "z0": -135,
+      "x1": 360,
+      "z1": -135,
+      "width": 15.0,
+      "lanes": 2,
+      "exhibition": false
+    },
+    {
+      "name": "Imperial College Road",
+      "x0": -185,
+      "z0": 58,
+      "x1": 165,
+      "z1": 58,
+      "width": 16.0,
+      "lanes": 2,
+      "exhibition": true
+    },
+    {
+      "name": "Cromwell Road (A4)",
+      "x0": -420,
+      "z0": 305,
+      "x1": 420,
+      "z1": 305,
+      "width": 20.0,
+      "lanes": 4,
+      "exhibition": false
+    },
+    {
+      "name": "Thurloe Street (South Ken)",
+      "x0": -185,
+      "z0": 380,
+      "x1": 360,
+      "z1": 380,
+      "width": 14.0,
+      "lanes": 2,
+      "exhibition": false
+    }
+  ],
+  "streetLights": [
+    {
+      "pos": [
+        0.0,
+        60.0,
+        -8.0
+      ],
+      "color": "#ffd278"
+    },
+    {
+      "pos": [
+        -102.0,
+        7.0,
+        -188.0
+      ],
+      "color": "#ffbb66"
+    },
+    {
+      "pos": [
+        -32.0,
+        18.0,
+        -298.0
+      ],
+      "color": "#ffda88"
+    },
+    {
+      "pos": [
+        -32.0,
+        10.0,
+        -340.0
+      ],
+      "color": "#ffca72"
+    },
+    {
+      "pos": [
+        -32.0,
+        10.0,
+        -256.0
+      ],
+      "color": "#ffca72"
+    },
+    {
+      "pos": [
+        12.0,
+        14.0,
+        218.0
+      ],
+      "color": "#ffe2aa"
+    },
+    {
+      "pos": [
+        12.0,
+        14.0,
+        200.0
+      ],
+      "color": "#ffd896"
+    },
+    {
+      "pos": [
+        12.0,
+        11.0,
+        254.0
+      ],
+      "color": "#ffd284"
+    },
+    {
+      "pos": [
+        194.0,
+        6.2,
+        -8.0
+      ],
+      "color": "#55ddff"
+    },
+    {
+      "pos": [
+        165.0,
+        5.0,
+        393.0
+      ],
+      "color": "#fff2cc"
+    },
+    {
+      "pos": [
+        152.5,
+        9.58,
+        360.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        177.5,
+        9.58,
+        336.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        -174.0,
+        6.78,
+        360.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        152.5,
+        9.58,
+        312.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        177.5,
+        9.58,
+        288.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        -174.0,
+        6.78,
+        312.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        152.5,
+        9.58,
+        264.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        177.5,
+        9.58,
+        240.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        -174.0,
+        6.78,
+        264.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        152.5,
+        9.58,
+        216.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        177.5,
+        9.58,
+        192.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        -174.0,
+        6.78,
+        216.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        152.5,
+        9.58,
+        168.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        177.5,
+        9.58,
+        144.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        -174.0,
+        6.78,
+        168.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        152.5,
+        9.58,
+        120.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        177.5,
+        9.58,
+        96.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        -174.0,
+        6.78,
+        120.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        152.5,
+        9.58,
+        72.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        177.5,
+        9.58,
+        48.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        -174.0,
+        6.78,
+        72.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        152.5,
+        9.58,
+        24.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        -174.0,
+        6.78,
+        24.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        152.5,
+        9.58,
+        -24.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        177.5,
+        9.58,
+        -48.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        -174.0,
+        6.78,
+        -24.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        152.5,
+        9.58,
+        -72.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        177.5,
+        9.58,
+        -96.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        -174.0,
+        6.78,
+        -72.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        152.5,
+        9.58,
+        -120.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        177.5,
+        9.58,
+        -144.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        -174.0,
+        6.78,
+        -120.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        152.5,
+        9.58,
+        -168.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        177.5,
+        9.58,
+        -192.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        -174.0,
+        6.78,
+        -168.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        152.5,
+        9.58,
+        -216.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        177.5,
+        9.58,
+        -240.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        -174.0,
+        6.78,
+        -216.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        152.5,
+        9.58,
+        -264.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        177.5,
+        9.58,
+        -288.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        -174.0,
+        6.78,
+        -264.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        152.5,
+        9.58,
+        -312.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        177.5,
+        9.58,
+        -336.0
+      ],
+      "color": "#e8f0ff"
+    },
+    {
+      "pos": [
+        -174.0,
+        6.78,
+        -312.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -360.0,
+        6.78,
+        -368.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -360.0,
+        6.78,
+        293.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -360.0,
+        6.78,
+        -126.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -304.0,
+        6.78,
+        -368.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -304.0,
+        6.78,
+        293.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -304.0,
+        6.78,
+        -126.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -248.0,
+        6.78,
+        -368.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -248.0,
+        6.78,
+        293.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -248.0,
+        6.78,
+        -126.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -192.0,
+        6.78,
+        -368.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -192.0,
+        6.78,
+        293.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -192.0,
+        6.78,
+        -126.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -136.0,
+        6.78,
+        -368.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -136.0,
+        6.78,
+        293.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -136.0,
+        6.78,
+        -126.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -80.0,
+        6.78,
+        -368.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -80.0,
+        6.78,
+        293.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -80.0,
+        6.78,
+        -126.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -24.0,
+        6.78,
+        -368.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -24.0,
+        6.78,
+        293.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        -24.0,
+        6.78,
+        -126.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        32.0,
+        6.78,
+        -368.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        32.0,
+        6.78,
+        293.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        32.0,
+        6.78,
+        -126.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        88.0,
+        6.78,
+        -368.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        88.0,
+        6.78,
+        293.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        88.0,
+        6.78,
+        -126.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        144.0,
+        6.78,
+        -368.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        144.0,
+        6.78,
+        293.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        144.0,
+        6.78,
+        -126.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        200.0,
+        6.78,
+        -368.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        200.0,
+        6.78,
+        293.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        200.0,
+        6.78,
+        -126.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        256.0,
+        6.78,
+        -368.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        256.0,
+        6.78,
+        293.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        256.0,
+        6.78,
+        -126.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        312.0,
+        6.78,
+        -368.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        312.0,
+        6.78,
+        293.0
+      ],
+      "color": "#ffd08a"
+    },
+    {
+      "pos": [
+        312.0,
+        6.78,
+        -126.0
+      ],
+      "color": "#ffd08a"
+    }
+  ],
+  "stuntRamps": [
+    {
+      "id": 1,
+      "name": "Exhibition Road Museum Leap",
+      "pos": [
+        165.0,
+        0.185,
+        155.0
+      ],
+      "width": 6.8,
+      "length": 12.5,
+      "height": 2.5,
+      "rotY": 0.0
+    },
+    {
+      "id": 2,
+      "name": "Queen's Tower Lawn Flyover",
+      "pos": [
+        38.0,
+        0.185,
+        58.0
+      ],
+      "width": 6.4,
+      "length": 11.5,
+      "height": 2.3,
+      "rotY": 1.5708
+    },
+    {
+      "id": 3,
+      "name": "Royal Albert Hall Grand Vault",
+      "pos": [
+        -32.0,
+        0.185,
+        -380.0
+      ],
+      "width": 7.0,
+      "length": 13.0,
+      "height": 2.6,
+      "rotY": -1.5708
+    },
+    {
+      "id": 4,
+      "name": "Natural History A4 Boost",
+      "pos": [
+        12.0,
+        0.185,
+        305.0
+      ],
+      "width": 6.8,
+      "length": 12.5,
+      "height": 2.5,
+      "rotY": -1.5708
+    },
+    {
+      "id": 5,
+      "name": "Queen's Gate Boulevard Jump",
+      "pos": [
+        -185.0,
+        0.185,
+        -42.0
+      ],
+      "width": 6.4,
+      "length": 11.5,
+      "height": 2.3,
+      "rotY": 0.0
+    },
+    {
+      "id": 6,
+      "name": "Prince Consort Speed Launch",
+      "pos": [
+        -8.0,
+        0.185,
+        -135.0
+      ],
+      "width": 6.4,
+      "length": 11.5,
+      "height": 2.4,
+      "rotY": 1.5708
+    }
+  ],
+  "destructibles": [
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        280.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        267.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        254.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        241.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        228.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        215.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        202.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        189.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        176.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        163.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        150.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        137.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        124.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        111.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        98.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        85.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        72.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        59.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        46.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        33.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        20.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        7.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        -6.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        -19.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        -32.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        -45.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        -58.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        -71.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        -84.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        -97.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        -110.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        -123.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        -136.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        -149.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        -162.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        -175.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        -188.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        -201.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        -214.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        -227.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        -240.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        -253.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        -266.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        -279.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        -292.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        -305.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        154.5,
+        0.185,
+        -318.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        175.5,
+        0.185,
+        -331.0
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        -150.0,
+        0.185,
+        50.2
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        -138.0,
+        0.185,
+        65.8
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        -126.0,
+        0.185,
+        50.2
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        -114.0,
+        0.185,
+        65.8
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        -102.0,
+        0.185,
+        50.2
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        -90.0,
+        0.185,
+        65.8
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        -78.0,
+        0.185,
+        50.2
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        -66.0,
+        0.185,
+        65.8
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        -54.0,
+        0.185,
+        50.2
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        -42.0,
+        0.185,
+        65.8
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        -30.0,
+        0.185,
+        50.2
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        -18.0,
+        0.185,
+        65.8
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        -6.0,
+        0.185,
+        50.2
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        6.0,
+        0.185,
+        65.8
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        18.0,
+        0.185,
+        50.2
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        30.0,
+        0.185,
+        65.8
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        42.0,
+        0.185,
+        50.2
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        54.0,
+        0.185,
+        65.8
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        66.0,
+        0.185,
+        50.2
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        78.0,
+        0.185,
+        65.8
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        90.0,
+        0.185,
+        50.2
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        102.0,
+        0.185,
+        65.8
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        114.0,
+        0.185,
+        50.2
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        126.0,
+        0.185,
+        65.8
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        138.0,
+        0.185,
+        50.2
+      ]
+    },
+    {
+      "kind": "bollard",
+      "pos": [
+        150.0,
+        0.185,
+        65.8
+      ]
+    },
+    {
+      "kind": "barrier",
+      "pos": [
+        130.0,
+        0.185,
+        58.0
+      ]
+    },
+    {
+      "kind": "barrel",
+      "pos": [
+        132.2,
+        0.185,
+        57.0
+      ]
+    },
+    {
+      "kind": "barrel",
+      "pos": [
+        127.8,
+        0.185,
+        59.0
+      ]
+    },
+    {
+      "kind": "barrier",
+      "pos": [
+        165.0,
+        0.185,
+        20.0
+      ]
+    },
+    {
+      "kind": "barrel",
+      "pos": [
+        167.2,
+        0.185,
+        19.0
+      ]
+    },
+    {
+      "kind": "barrel",
+      "pos": [
+        162.8,
+        0.185,
+        21.0
+      ]
+    },
+    {
+      "kind": "barrier",
+      "pos": [
+        165.0,
+        0.185,
+        -95.0
+      ]
+    },
+    {
+      "kind": "barrel",
+      "pos": [
+        167.2,
+        0.185,
+        -96.0
+      ]
+    },
+    {
+      "kind": "barrel",
+      "pos": [
+        162.8,
+        0.185,
+        -94.0
+      ]
+    },
+    {
+      "kind": "barrier",
+      "pos": [
+        -40.0,
+        0.185,
+        -135.0
+      ]
+    },
+    {
+      "kind": "barrel",
+      "pos": [
+        -37.8,
+        0.185,
+        -136.0
+      ]
+    },
+    {
+      "kind": "barrel",
+      "pos": [
+        -42.2,
+        0.185,
+        -134.0
+      ]
+    },
+    {
+      "kind": "barrier",
+      "pos": [
+        80.0,
+        0.185,
+        305.0
+      ]
+    },
+    {
+      "kind": "barrel",
+      "pos": [
+        82.2,
+        0.185,
+        304.0
+      ]
+    },
+    {
+      "kind": "barrel",
+      "pos": [
+        77.8,
+        0.185,
+        306.0
+      ]
+    },
+    {
+      "kind": "barrier",
+      "pos": [
+        -185.0,
+        0.185,
+        180.0
+      ]
+    },
+    {
+      "kind": "barrel",
+      "pos": [
+        -182.8,
+        0.185,
+        179.0
+      ]
+    },
+    {
+      "kind": "barrel",
+      "pos": [
+        -187.2,
+        0.185,
+        181.0
+      ]
+    },
+    {
+      "kind": "barrier",
+      "pos": [
+        -85.0,
+        0.185,
+        -380.0
+      ]
+    },
+    {
+      "kind": "barrel",
+      "pos": [
+        -82.8,
+        0.185,
+        -381.0
+      ]
+    },
+    {
+      "kind": "barrel",
+      "pos": [
+        -87.2,
+        0.185,
+        -379.0
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "queens_tower",
+      "name": "Queen's Tower & Lawn",
+      "pos": [
+        0.0,
+        0.2,
+        54.0
+      ],
+      "desc": "87m campanile at the heart of Imperial College"
+    },
+    {
+      "id": "exhibition_rd",
+      "name": "Exhibition Road Main Gate",
+      "pos": [
+        162.0,
+        0.2,
+        58.0
+      ],
+      "desc": "Imperial Business School & Exhibition Rd granite"
+    },
+    {
+      "id": "beit_quad",
+      "name": "Beit Quad & Union",
+      "pos": [
+        -102.0,
+        0.2,
+        -140.0
+      ],
+      "desc": "Imperial College Union & Edwardian Quad"
+    },
+    {
+      "id": "royal_albert",
+      "name": "Royal Albert Hall (Enterable)",
+      "pos": [
+        -32.0,
+        0.2,
+        -246.0
+      ],
+      "desc": "Drive inside the circular concert arena under the dome!"
+    },
+    {
+      "id": "albert_memorial",
+      "name": "Hyde Park & Helipad",
+      "pos": [
+        -70.0,
+        0.2,
+        -405.0
+      ],
+      "desc": "Flyable Helicopter Helipad & Golden Albert Memorial"
+    },
+    {
+      "id": "nhm",
+      "name": "NHM Hintze Hall (Whale)",
+      "pos": [
+        12.0,
+        0.2,
+        252.0
+      ],
+      "desc": "Enterable Romanesque hall & suspended Blue Whale!"
+    },
+    {
+      "id": "customs_garage",
+      "name": "South Ken Customs Garage",
+      "pos": [
+        176.0,
+        0.2,
+        -8.0
+      ],
+      "desc": "Drive in to respray, upgrade turbo/armour & lose cops!"
+    },
+    {
+      "id": "science_museum",
+      "name": "Science Museum",
+      "pos": [
+        170.0,
+        0.2,
+        90.0
+      ],
+      "desc": "Exhibition Road museum colonnade"
+    },
+    {
+      "id": "va_museum",
+      "name": "V&A Museum",
+      "pos": [
+        172.0,
+        0.2,
+        230.0
+      ],
+      "desc": "Victoria & Albert Museum & Crown Tower"
+    },
+    {
+      "id": "south_ken_tube",
+      "name": "South Ken Tube Platform",
+      "pos": [
+        165.0,
+        0.6,
+        391.0
+      ],
+      "desc": "Working Piccadilly & District Line Tube Station!"
+    }
+  ],
+  "parkedVehicles": [
+    {
+      "type": "supercar",
+      "pos": [
+        4.2,
+        0.22,
+        56.0
+      ],
+      "rotY": 1.5707963267948966,
+      "color": "#003e74",
+      "label": "Imperial V12 GT"
+    },
+    {
+      "type": "motorbike",
+      "pos": [
+        -3.5,
+        0.22,
+        52.5
+      ],
+      "rotY": 0.25,
+      "color": "#dc2626",
+      "label": "SW7 Ducati Superbike"
+    },
+    {
+      "type": "santander_bike",
+      "pos": [
+        146.5,
+        0.22,
+        62.0
+      ],
+      "rotY": 0.0,
+      "color": "#dc2626",
+      "label": "Santander Cycle (Boris Bike)"
+    },
+    {
+      "type": "fly_heli",
+      "pos": [
+        -78.0,
+        0.4,
+        -418.0
+      ],
+      "rotY": 3.141592653589793,
+      "color": "#1d4ed8",
+      "label": "Imperial EC135 Helicopter"
+    },
+    {
+      "type": "coupe",
+      "pos": [
+        -10.5,
+        0.22,
+        56.0
+      ],
+      "rotY": -1.5707963267948966,
+      "color": "#c81d25",
+      "label": "Pfister Comet SW7"
+    },
+    {
+      "type": "taxi",
+      "pos": [
+        158.0,
+        0.22,
+        45.0
+      ],
+      "rotY": 0.0,
+      "color": "#111216",
+      "label": "LEVC London Black Cab"
+    },
+    {
+      "type": "suv",
+      "pos": [
+        -178.0,
+        0.22,
+        30.0
+      ],
+      "rotY": 0.0,
+      "color": "#161a24",
+      "label": "Kensington Range SUV"
+    },
+    {
+      "type": "bus",
+      "pos": [
+        161.0,
+        0.22,
+        140.0
+      ],
+      "rotY": 0.0,
+      "color": "#c81018",
+      "label": "TfL Route 70 Double-Decker"
+    },
+    {
+      "type": "police",
+      "pos": [
+        -32.0,
+        0.22,
+        -138.0
+      ],
+      "rotY": -1.5707963267948966,
+      "color": "#f2f4f8",
+      "label": "Met Police ARV Interceptor"
+    },
+    {
+      "type": "supercar",
+      "pos": [
+        -18.0,
+        0.22,
+        -374.0
+      ],
+      "rotY": -1.5707963267948966,
+      "color": "#d97706",
+      "label": "Dewbauchee Albert GT"
+    },
+    {
+      "type": "van",
+      "pos": [
+        -102.0,
+        0.22,
+        -175.0
+      ],
+      "rotY": 3.141592653589793,
+      "color": "#e8eaee",
+      "label": "Imperial Lab Logistics Van"
+    },
+    {
+      "type": "taxi",
+      "pos": [
+        20.0,
+        0.22,
+        298.0
+      ],
+      "rotY": -1.5707963267948966,
+      "color": "#111216",
+      "label": "LEVC London Black Cab"
+    }
+  ],
+  "collectibles": [
+    {
+      "id": 1,
+      "pos": [
+        0.0,
+        1.3,
+        12.0
+      ],
+      "name": "Queen's Tower South Plinth"
+    },
+    {
+      "id": 2,
+      "pos": [
+        0.0,
+        1.3,
+        -44.0
+      ],
+      "name": "Queen's Lawn North Walk"
+    },
+    {
+      "id": 3,
+      "pos": [
+        -66.0,
+        1.3,
+        -32.0
+      ],
+      "name": "Sherfield Colonnade Undercroft"
+    },
+    {
+      "id": 4,
+      "pos": [
+        138.0,
+        1.3,
+        36.0
+      ],
+      "name": "Imperial Business School Plaza"
+    },
+    {
+      "id": 5,
+      "pos": [
+        -102.0,
+        1.3,
+        -188.0
+      ],
+      "name": "Beit Quad Union Courtyard"
+    },
+    {
+      "id": 6,
+      "pos": [
+        46.0,
+        1.3,
+        -128.0
+      ],
+      "name": "Royal School of Mines Portico"
+    },
+    {
+      "id": 7,
+      "pos": [
+        -32.0,
+        1.3,
+        -248.0
+      ],
+      "name": "Royal Albert Hall South Steps"
+    },
+    {
+      "id": 8,
+      "pos": [
+        -32.0,
+        1.3,
+        -422.0
+      ],
+      "name": "Albert Memorial Hyde Park Plaza"
+    },
+    {
+      "id": 9,
+      "pos": [
+        12.0,
+        1.3,
+        270.0
+      ],
+      "name": "Natural History Museum Gardens"
+    },
+    {
+      "id": 10,
+      "pos": [
+        182.0,
+        1.3,
+        88.0
+      ],
+      "name": "Science Museum Main Entrance"
+    },
+    {
+      "id": 11,
+      "pos": [
+        184.0,
+        1.3,
+        225.0
+      ],
+      "name": "V&A Exhibition Road Gate"
+    },
+    {
+      "id": 12,
+      "pos": [
+        158.0,
+        1.3,
+        362.0
+      ],
+      "name": "South Kensington Tube Roundel"
+    },
+    {
+      "id": 13,
+      "pos": [
+        258.0,
+        1.3,
+        -64.0
+      ],
+      "name": "Prince's Gardens Lawn"
+    },
+    {
+      "id": 14,
+      "pos": [
+        -154.0,
+        1.3,
+        142.0
+      ],
+      "name": "Huxley & Blackett Steps"
+    },
+    {
+      "id": 15,
+      "pos": [
+        28.0,
+        1.3,
+        -160.0
+      ],
+      "name": "Royal College of Music Arch"
+    }
+  ],
+  "speedCameras": [
+    {
+      "id": 1,
+      "name": "Cromwell Rd A4 Camera",
+      "pos": [
+        -90.0,
+        0.2,
+        305.0
+      ],
+      "limitMph": 40
+    },
+    {
+      "id": 2,
+      "name": "Kensington Gore Trap",
+      "pos": [
+        70.0,
+        0.2,
+        -380.0
+      ],
+      "limitMph": 30
+    },
+    {
+      "id": 3,
+      "name": "Exhibition Rd Sensor",
+      "pos": [
+        165.0,
+        0.2,
+        -35.0
+      ],
+      "limitMph": 20
+    }
+  ],
+  "unionBar": {
+    "pos": [
+      -102.0,
+      0.2,
+      -207.5
+    ],
+    "radius": 8.0
+  },
+  "queensTowerLift": {
+    "ground": [
+      0.0,
+      0.22,
+      2.5
+    ],
+    "roof": [
+      0.0,
+      54.2,
+      -13.0
+    ]
+  },
+  "helipads": [
+    {
+      "name": "Hyde Park Helipad",
+      "pos": [
+        -78.0,
+        0.4,
+        -418.0
+      ]
+    },
+    {
+      "name": "City & Guilds Rooftop Helipad",
+      "pos": [
+        96.0,
+        55.75,
+        -12.0
+      ]
+    }
+  ],
+  "customsGarage": {
+    "pos": [
+      195.0,
+      0.2,
+      -8.0
+    ],
+    "radius": 9.5
+  },
+  "hintzeHall": {
+    "pos": [
+      12.0,
+      0.2,
+      212.0
+    ]
+  },
+  "reverbZones": [
+    {
+      "name": "Hintze Hall",
+      "minX": -6,
+      "maxX": 30,
+      "minZ": 176,
+      "maxZ": 248,
+      "wet": 0.62
+    },
+    {
+      "name": "South Ken Customs",
+      "minX": 182,
+      "maxX": 207,
+      "minZ": -18,
+      "maxZ": 2,
+      "wet": 0.42
+    },
+    {
+      "name": "Royal Albert Hall Arena",
+      "minX": -72,
+      "maxX": 8,
+      "minZ": -334,
+      "maxZ": -262,
+      "wet": 0.78
+    },
+    {
+      "name": "South Kensington Tube Platform",
+      "minX": 95,
+      "maxX": 235,
+      "minZ": 388,
+      "maxZ": 416,
+      "wet": 0.68
+    }
+  ],
+  "tubeStation": {
+    "platformPos": [
+      165.0,
+      0.65,
+      393.0
+    ],
+    "trackZ": 400.7,
+    "trackY": 0.25,
+    "stopX": 165.0,
+    "minX": 20.0,
+    "maxX": 310.0
+  },
+  "trafficLights": [
+    {
+      "pos": [
+        152.0,
+        0.18,
+        293.0
+      ],
+      "rotY": 0.0,
+      "phaseOffset": 0.0
+    },
+    {
+      "pos": [
+        178.0,
+        0.18,
+        317.0
+      ],
+      "rotY": 3.141592653589793,
+      "phaseOffset": 0.0
+    },
+    {
+      "pos": [
+        -173.0,
+        0.18,
+        293.0
+      ],
+      "rotY": 0.0,
+      "phaseOffset": 6.0
+    },
+    {
+      "pos": [
+        152.0,
+        0.18,
+        -146.0
+      ],
+      "rotY": 0.0,
+      "phaseOffset": 4.0
+    },
+    {
+      "pos": [
+        152.0,
+        0.18,
+        -368.0
+      ],
+      "rotY": 3.141592653589793,
+      "phaseOffset": 2.0
+    },
+    {
+      "pos": [
+        -173.0,
+        0.18,
+        -368.0
+      ],
+      "rotY": 3.141592653589793,
+      "phaseOffset": 8.0
+    }
+  ],
+  "roadGraph": {
+    "nodes": [
+      {
+        "id": 0,
+        "x": -380,
+        "z": -380,
+        "neighbors": [
+          1,
+          5
+        ]
+      },
+      {
+        "id": 1,
+        "x": -185,
+        "z": -380,
+        "neighbors": [
+          0,
+          2,
+          6
+        ]
+      },
+      {
+        "id": 2,
+        "x": -32,
+        "z": -380,
+        "neighbors": [
+          1,
+          3
+        ]
+      },
+      {
+        "id": 3,
+        "x": 165,
+        "z": -380,
+        "neighbors": [
+          2,
+          4,
+          8
+        ]
+      },
+      {
+        "id": 4,
+        "x": 360,
+        "z": -380,
+        "neighbors": [
+          3,
+          9
+        ]
+      },
+      {
+        "id": 5,
+        "x": -380,
+        "z": -135,
+        "neighbors": [
+          6,
+          0,
+          13
+        ]
+      },
+      {
+        "id": 6,
+        "x": -185,
+        "z": -135,
+        "neighbors": [
+          5,
+          7,
+          1,
+          10
+        ]
+      },
+      {
+        "id": 7,
+        "x": -32,
+        "z": -135,
+        "neighbors": [
+          6,
+          8
+        ]
+      },
+      {
+        "id": 8,
+        "x": 165,
+        "z": -135,
+        "neighbors": [
+          7,
+          9,
+          3,
+          12
+        ]
+      },
+      {
+        "id": 9,
+        "x": 360,
+        "z": -135,
+        "neighbors": [
+          8,
+          4,
+          17
+        ]
+      },
+      {
+        "id": 10,
+        "x": -185,
+        "z": 58,
+        "neighbors": [
+          11,
+          6,
+          14
+        ]
+      },
+      {
+        "id": 11,
+        "x": 0,
+        "z": 58,
+        "neighbors": [
+          10,
+          12
+        ]
+      },
+      {
+        "id": 12,
+        "x": 165,
+        "z": 58,
+        "neighbors": [
+          11,
+          8,
+          16
+        ]
+      },
+      {
+        "id": 13,
+        "x": -380,
+        "z": 305,
+        "neighbors": [
+          14,
+          5
+        ]
+      },
+      {
+        "id": 14,
+        "x": -185,
+        "z": 305,
+        "neighbors": [
+          13,
+          15,
+          10,
+          18
+        ]
+      },
+      {
+        "id": 15,
+        "x": 12,
+        "z": 305,
+        "neighbors": [
+          14,
+          16
+        ]
+      },
+      {
+        "id": 16,
+        "x": 165,
+        "z": 305,
+        "neighbors": [
+          15,
+          17,
+          12,
+          19
+        ]
+      },
+      {
+        "id": 17,
+        "x": 360,
+        "z": 305,
+        "neighbors": [
+          16,
+          9,
+          20
+        ]
+      },
+      {
+        "id": 18,
+        "x": -185,
+        "z": 380,
+        "neighbors": [
+          19,
+          14
+        ]
+      },
+      {
+        "id": 19,
+        "x": 165,
+        "z": 380,
+        "neighbors": [
+          18,
+          20,
+          16
+        ]
+      },
+      {
+        "id": 20,
+        "x": 360,
+        "z": 380,
+        "neighbors": [
+          19,
+          17
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "id": "exhibition_cafe",
+      "name": "Exhibition Road Espresso Bar",
+      "price": 4500,
+      "income": 350,
+      "pos": [
+        152.0,
+        0.2,
+        328.0
+      ],
+      "desc": "Generates +\u00a3350 passive income every 30 seconds!"
+    },
+    {
+      "id": "beit_penthouse",
+      "name": "Beit Hall Penthouse Safe House",
+      "price": 8000,
+      "income": 250,
+      "pos": [
+        -102.0,
+        0.2,
+        -198.0
+      ],
+      "desc": "Free Armour/Health, Wardrobe & Clears Wanted Level!"
+    },
+    {
+      "id": "qg_showroom",
+      "name": "Queen's Gate Supercar Vault",
+      "price": 12000,
+      "income": 600,
+      "pos": [
+        -182.0,
+        0.2,
+        -55.0
+      ],
+      "desc": "Stores up to 6 tuned Customs cars permanently + \u00a3600/30s!"
+    }
+  ],
+  "playerSpawn": {
+    "pos": [
+      0.0,
+      0.25,
+      56.0
+    ],
+    "rotY": 0.0
+  }
+}

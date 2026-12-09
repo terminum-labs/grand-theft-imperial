@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Grand Theft Imperial — Open-world 3D Blender & WebGL sandbox set across Imperial College London, Exhibition Road, Royal Albert Hall, Natural History Museum & Hyde Park (SW7)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23003e74'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='34' fill='%23fbbf24'%3EGTI%3C/text%3E%3C/svg%3E" />
+  <title>GRAND THEFT IMPERIAL — South Kensington, London SW7</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Cinematic Loading & Title Screen -->
+  <div id="loading-screen">
+    <div class="loading-backdrop"></div>
+    <div class="loading-content">
+      <div class="loading-badge">BLENDER 5.3 OPEN WORLD &bull; CRASH DESTRUCTION ENGINE &bull; LONDON SW7</div>
+      <h1 class="game-title">GRAND THEFT<br/><span>IMPERIAL</span></h1>
+      <p class="game-subtitle">QUEEN'S TOWER &bull; EXHIBITION ROAD &bull; ROYAL ALBERT HALL &bull; NATURAL HISTORY MUSEUM &bull; HYDE PARK</p>
+      <div class="loading-bar-wrap">
+        <div id="loading-bar"></div>
+      </div>
+      <div id="loading-status">Loading High-Res South Kensington World &amp; Deformable Vehicle Fleet...</div>
+      <button id="btn-play" class="hidden">ENTER IMPERIAL COLLEGE</button>
+      <div class="controls-preview">
+        <span><b>WASD / Arrows</b> Move &amp; Drive</span>
+        <span><b>F</b> Enter / Bail Out</span>
+        <span><b>Space</b> Drift / Jump</span>
+        <span><b>Shift</b> Nitro / Sprint</span>
+        <span><b>G</b> Repair / Fresh Car</span>
+        <span><b>V</b> Cockpit / Cam</span>
+        <span><b>P</b> Smartphone / Estate</span>
+        <span><b>Z / 1-4</b> Weapon Wheel</span>
+        <span><b>LMB / B</b> Fire / Blow C4</span>
+        <span><b>K</b> Photo Mode</span>
+        <span><b>C</b> Live Sky Cycle</span>
+        <span><b>T</b> Weather</span>
+        <span><b>R</b> Radio</span>
+        <span><b>M</b> Map &amp; Missions</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-Game GTA HUD -->
+  <div id="hud" class="hidden">
+    <div id="mission-box" class="hidden">
+      <div class="mission-tag" id="mission-tag">MISSION</div>
+      <div class="mission-title" id="mission-title"></div>
+      <div class="mission-obj" id="mission-obj"></div>
+      <div class="mission-meta" id="mission-meta"></div>
+    </div>
+
+    <div id="context-prompt" class="hidden"></div>
+
+    <!-- Live British Met Police Radio Scanner Dispatch Bar -->
+    <div id="police-radio-bar" class="hidden">
+      <span class="radio-dot"></span>
+      <span class="radio-tag">MET CONTROL SW7</span>
+      <span id="police-radio-text"></span>
+    </div>
+
+    <!-- Live Arcade Stunt / Drift / Near-Miss Combo HUD -->
+    <div id="combo-banner" class="hidden">
+      <span id="combo-mult">&times;2</span>
+      <div>
+        <div id="combo-pts">450 PTS</div>
+        <div id="combo-label">SW7 DRIFT CHAIN</div>
+      </div>
+    </div>
+
+    <!-- Subtle Weapon Aiming Crosshair + Crisp Combat Hit-Marker X -->
+    <div id="weapon-crosshair" class="hidden"></div>
+    <div id="hit-marker" class="hidden"></div>
+
+    <!-- Slow-Mo GTA Radial Weapon & Gadget Wheel (Hold [Z]) -->
+    <div id="weapon-wheel" class="hidden">
+      <div class="wheel-title">SW7 ARSENAL &bull; CLICK OR [1-4]</div>
+      <div class="wheel-grid">
+        <button class="wheel-slot active" data-idx="0"><b>[1] UNARMED</b><span>Cruise &amp; Parkour</span></button>
+        <button class="wheel-slot" data-idx="1"><b>[2] SW7 CARBINE</b><span>Tyre-Popper &amp; Drive-By</span></button>
+        <button class="wheel-slot" data-idx="2"><b>[3] STICKY C4</b><span>Stick to Cars &bull; [B] Blow</span></button>
+        <button class="wheel-slot" data-idx="3"><b>[4] EMP LAUNCHER</b><span>Fry Cops &amp; NPAS Heli</span></button>
+      </div>
+    </div>
+
+    <div id="center-banner" class="hidden">
+      <div id="banner-title"></div>
+      <div id="banner-sub"></div>
+    </div>
+
+    <!-- Top Right HUD -->
+    <div id="top-right-hud">
+      <div id="wanted-stars" aria-label="Wanted Level">
+        <span class="star" data-i="1">&#9733;</span>
+        <span class="star" data-i="2">&#9733;</span>
+        <span class="star" data-i="3">&#9733;</span>
+        <span class="star" data-i="4">&#9733;</span>
+        <span class="star" data-i="5">&#9733;</span>
+      </div>
+      <div id="cash-display">&pound;3,000</div>
+      <div id="meta-row">
+        <span id="clock-display">19:45 GOLDEN HOUR</span>
+        <span id="crests-display">&#127963; 0/15</span>
+        <span id="wrecks-display">&#128165; 0</span>
+        <span id="fps-display" class="hidden">60 FPS</span>
+      </div>
+      <div id="radio-display">RADIO: OFF [R]</div>
+    </div>
+
+    <!-- Bottom Left Radar -->
+    <div id="radar-wrap">
+      <canvas id="minimap-canvas" width="230" height="160"></canvas>
+      <div class="radar-bars">
+        <div class="bar-bg"><div id="health-bar" style="width:100%"></div></div>
+        <div class="bar-bg"><div id="armour-bar" style="width:50%"></div></div>
+        <div class="bar-bg"><div id="boost-bar" style="width:100%"></div></div>
+      </div>
+      <div id="radar-hint">P: Phone &bull; Z: Weapons &bull; K: Photo &bull; M: Map</div>
+    </div>
+
+    <!-- Bottom Right Speedometer, Live Chassis Damage & Location -->
+    <div id="bottom-right-hud">
+      <div id="weapon-pill"><span style="color:#94a3b8">&#9679; UNARMED</span> <span class="w-sub">[Z] Wheel &bull; [1-4]</span></div>
+      <div id="damage-card" class="hidden">
+        <div class="damage-row">
+          <span id="damage-status">CHASSIS INTACT</span>
+          <span id="damage-pct">100%</span>
+        </div>
+        <div class="damage-bar-bg"><div id="damage-bar" style="width:100%"></div></div>
+      </div>
+      <div id="speedo-wrap" class="hidden">
+        <div id="speed-num">0</div>
+        <div class="speed-unit">
+          <span>MPH</span>
+          <span id="gear-ind">N</span>
+        </div>
+      </div>
+      <div id="vehicle-banner" class="hidden"></div>
+      <div id="street-banner">IMPERIAL COLLEGE ROAD</div>
+      <div id="district-banner">SOUTH KENSINGTON, SW7</div>
+    </div>
+
+    <div id="phone-toast" class="hidden"></div>
+
+    <div id="camera-flash"></div>
+    <div id="police-vignette"></div>
+  </div>
+
+  <!-- GTA VI Interactive Imperial Smartphone (Toggle with [P]) -->
+  <div id="smartphone-panel" class="hidden">
+    <div class="phone-status-bar">
+      <span id="phone-clock">19:45</span>
+      <span class="phone-carrier">SW7 5G &bull; IMPERIAL</span>
+      <button id="btn-phone-close" title="Close Phone [P]">&times;</button>
+    </div>
+    <div class="phone-tabs">
+      <button class="phone-tab active" data-tab="feed">Feed</button>
+      <button class="phone-tab" data-tab="contacts">Jobs</button>
+      <button class="phone-tab" data-tab="garage">Garage</button>
+      <button class="phone-tab" data-tab="estate">Estate</button>
+      <button class="phone-tab" data-tab="world">Sky/GPS</button>
+    </div>
+    <div id="phone-body"></div>
+  </div>
+
+  <!-- Enterable South Ken Customs Respray & Performance Mod Garage -->
+  <div id="customs-overlay" class="hidden">
+    <div class="customs-panel">
+      <div class="customs-header">
+        <div>
+          <div class="customs-badge">EXHIBITION ROAD &bull; RESPRAY &amp; PERFORMANCE BAY</div>
+          <h2>SOUTH KEN CUSTOMS</h2>
+          <div id="customs-vehicle-name">IMPERIAL V12 GT</div>
+        </div>
+        <div class="customs-right">
+          <div id="customs-cash">&pound;3,000</div>
+          <button id="btn-customs-exit">EXIT GARAGE [ESC]</button>
+        </div>
+      </div>
+
+      <div id="customs-status">Drive-in respray clears up to 3&#9733; Met Police Wanted Level!</div>
+
+      <div class="customs-section">
+        <h3>CHASSIS &amp; PERFORMANCE UPGRADES</h3>
+        <div class="customs-upgrade-grid">
+          <button id="btn-customs-repair" class="upgrade-btn primary">Full Repair &amp; New Tyres &mdash; &pound;250</button>
+          <button id="btn-customs-turbo" class="upgrade-btn">Stage 2 Twin-Turbo &mdash; &pound;1,200</button>
+          <button id="btn-customs-armour" class="upgrade-btn">Carbon Crash Armour &mdash; &pound;1,000</button>
+          <button id="btn-customs-tyres" class="upgrade-btn">Bulletproof Tyres &mdash; &pound;900</button>
+        </div>
+        <button id="btn-customs-save" class="upgrade-btn" style="width:100%;margin-top:7px;text-align:center;border-color:#fbbf24;color:#fde047;">&#9733; Save This Custom Car to Queen's Gate Vault</button>
+      </div>
+
+      <div class="customs-section">
+        <h3>METALLIC PAINT RESPRAY (&pound;400 &bull; CLEARS UP TO 3&#9733; HEAT)</h3>
+        <div id="customs-paint-grid" class="swatch-grid"></div>
+      </div>
+
+      <div class="customs-section">
+        <h3>NEON UNDERGLOW KIT (&pound;500)</h3>
+        <div id="customs-neon-grid" class="swatch-grid neon"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Operations Map, Missions & Crash Playground Menu (M / Tab) -->
+  <div id="menu-overlay" class="hidden">
+    <div class="menu-panel">
+      <div class="menu-header">
+        <div>
+          <h2>IMPERIAL COLLEGE &amp; SOUTH KENSINGTON — OPERATIONS</h2>
+          <p>Press <b>M</b> or <b>ESC</b> to resume &bull; Real-time 3D Deformation, Breakaway Parts, Fire &amp; Explosions</p>
+        </div>
+        <button id="btn-resume">RESUME GAME</button>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-map-col">
+          <canvas id="fullmap-canvas" width="520" height="400"></canvas>
+          <div class="fast-travel-bar" id="fast-travel-bar"></div>
+        </div>
+        <div class="menu-side-col">
+          <div class="menu-section">
+            <h3>THE ALBERTOPOLIS CHRONICLES (MISSIONS)</h3>
+            <div id="mission-list"></div>
+          </div>
+          <div class="menu-section">
+            <h3>ATMOSPHERE &amp; CRASH CONTROLS</h3>
+            <div class="preset-btns">
+              <button data-weather="sunset">Golden Sunset</button>
+              <button data-weather="day">South Ken Day</button>
+              <button data-weather="rain_night">Rainy Neon Night</button>
+              <button data-weather="morning">Hyde Park Dawn</button>
+            </div>
+            <div class="preset-btns" style="grid-template-columns: 1fr 1fr 1fr;">
+              <button data-quality="performance">Performance (Max FPS)</button>
+              <button data-quality="balanced">Balanced (Default)</button>
+              <button data-quality="ultra">Ultra Graphics</button>
+            </div>
+            <div class="quick-actions">
+              <button id="btn-spawn-supercar">Fresh Imperial V12 GT [G]</button>
+              <button id="btn-clear-wanted">Clear Wanted Level</button>
+              <button id="btn-taxi-job">Start Black Cab Fare</button>
+              <button id="btn-start-derby">Launch Demolition Derby!</button>
+            </div>
+          </div>
+          <div class="menu-section">
+            <h3>CAMERA &amp; CONTROLS SETTINGS</h3>
+            <div class="settings-grid">
+              <label class="setting-row">
+                <span>Mouse Sensitivity (<b id="set-sens-val">1.0x</b>)</span>
+                <input id="set-sens" type="range" min="0.4" max="2.0" step="0.1" value="1.0" />
+              </label>
+              <label class="setting-toggle">
+                <input id="set-autocenter" type="checkbox" checked />
+                <span>Camera Auto-Center</span>
+              </label>
+              <label class="setting-toggle">
+                <input id="set-shake" type="checkbox" checked />
+                <span>Impact Screen Shake</span>
+              </label>
+              <label class="setting-toggle">
+                <input id="set-fps" type="checkbox" />
+                <span>Show Live FPS Counter</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Freeze-Frame Photo Mode Toolbar ([K]) -->
+  <div id="photo-mode-bar" class="hidden">
+    <span class="pm-badge">PHOTO MODE &bull; WASD + Q/E FLY &bull; DRAG LOOK</span>
+    <label class="pm-fov">FoV <input id="photo-fov-slider" type="range" min="26" max="95" value="60" /> <span id="photo-fov-val">60&deg;</span></label>
+    <button id="btn-photo-filter">Filter: Natural</button>
+    <button id="btn-photo-snap" class="snap">SAVE HD PNG</button>
+    <button id="btn-photo-exit" class="exit">EXIT [K]</button>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

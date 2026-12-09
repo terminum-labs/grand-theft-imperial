@@ -1,0 +1,53 @@
+server {
+    listen ${PORT};
+    listen [::]:${PORT};
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Fast on-the-fly compression for JS, CSS, JSON & 3D GLB payloads
+    gzip on;
+    gzip_vary on;
+    gzip_comp_level 5;
+    gzip_min_length 1024;
+    gzip_types
+        text/plain
+        text/css
+        application/javascript
+        application/json
+        image/svg+xml
+        model/gltf-binary;
+
+    # Container / Cloud Run / Fly.io / Kubernetes healthcheck endpoint
+    location = /healthz {
+        access_log off;
+        add_header Content-Type text/plain;
+        return 200 "ok\n";
+    }
+
+    # Serve 3D Blender GLB models with exact glTF binary MIME type & immutable caching
+    location ~* \.glb$ {
+        default_type model/gltf-binary;
+        expires 30d;
+        add_header Cache-Control "public, max-age=2592000, immutable";
+        try_files $uri =404;
+    }
+
+    # Immutable long-term caching for hashed Vite bundles & static textures
+    location ~* \.(js|css|png|webp|jpg|jpeg|svg|woff2)$ {
+        expires 30d;
+        add_header Cache-Control "public, max-age=2592000, immutable";
+        try_files $uri =404;
+    }
+
+    # Always revalidate HTML & world manifest so updates appear immediately
+    location ~* \.(html|json)$ {
+        add_header Cache-Control "no-cache";
+        try_files $uri =404;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

@@ -1,0 +1,11 @@
+services:
+  grand-theft-imperial:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: grand-theft-imperial:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+    restart: unless-stopped

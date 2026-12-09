@@ -1,0 +1,12 @@
+node_modules
+dist
+blender
+renders
+.git
+.gitignore
+.DS_Store
+*.blend
+*.blend1
+*.log
+Dockerfile
+docker-compose.yml

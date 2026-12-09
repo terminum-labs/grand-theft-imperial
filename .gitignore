@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+blender/textures_cache/
+blender/*.blend
+blender/*.blend1
+renders/
+__pycache__/
+*.pyc
