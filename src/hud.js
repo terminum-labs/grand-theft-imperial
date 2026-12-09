@@ -77,12 +77,13 @@ export class HUDController {
     this.hitMarkerTimer = isKill ? 0.22 : 0.13;
   }
 
-  bindSettings(player) {
+  bindSettings(player, mobileControls = null) {
     const sensEl = document.getElementById('set-sens');
     const sensVal = document.getElementById('set-sens-val');
     const autoEl = document.getElementById('set-autocenter');
     const shakeEl = document.getElementById('set-shake');
     const fpsEl = document.getElementById('set-fps');
+    const touchEl = document.getElementById('set-touch');
     if (!sensEl) return;
 
     const saved = (() => {
@@ -101,6 +102,7 @@ export class HUDController {
       if (autoEl) autoEl.checked = !!player.settings.autoCenter;
       if (shakeEl) shakeEl.checked = !!player.settings.screenShake;
       if (fpsEl) fpsEl.checked = !!this.showFps;
+      if (touchEl && mobileControls) touchEl.checked = !!mobileControls.isActive();
       if (this.fpsEl) this.fpsEl.classList.toggle('hidden', !this.showFps);
     };
     const persist = () => {
@@ -117,6 +119,9 @@ export class HUDController {
     if (autoEl) autoEl.onchange = () => { player.settings.autoCenter = autoEl.checked; persist(); };
     if (shakeEl) shakeEl.onchange = () => { player.settings.screenShake = shakeEl.checked; persist(); };
     if (fpsEl) fpsEl.onchange = () => { this.showFps = fpsEl.checked; persist(); };
+    if (touchEl && mobileControls) {
+      touchEl.onchange = () => { mobileControls.setForceOverride(touchEl.checked); };
+    }
   }
 
   showHUD() { this.hudEl.classList.remove('hidden'); }

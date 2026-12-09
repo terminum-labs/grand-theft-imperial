@@ -27,6 +27,7 @@ import { DynamicWorldEvents } from './dynamicEvents.js';
 import { PoliceRadioScanner } from './policeRadio.js';
 import { PhotoMode } from './photoMode.js';
 import { GamepadController } from './gamepad.js';
+import { MobileControls } from './mobileControls.js';
 import { HUDController } from './hud.js';
 
 const canvas = document.getElementById('game-canvas');
@@ -96,7 +97,6 @@ async function boot() {
   const photoMode = new PhotoMode(camera, canvas, env);
   const gamepad = new GamepadController();
   const hud = new HUDController(manifest);
-  hud.bindSettings(player);
 
   // Restore saved progress automatically from localStorage!
   const loadedSave = saveMgr.loadState(player, worldSys, missionMgr, crashSys);
@@ -427,6 +427,52 @@ async function boot() {
     if (player.vehicle && player.vehicle.type === 'taxi') missionMgr.startTaxiJob(player);
   };
 
+  // ---- Mobile Multi-Touch Controller (iOS / Android / Tablet) ----
+  const mobileControls = new MobileControls(canvas, {
+    onEnterExit: () => { if (gameStarted) toggleEnterExit(); },
+    onContextE: () => { if (gameStarted) handleContextE(); },
+    onDetonateC4: () => { if (gameStarted) weapons.detonateAllC4(); },
+    onTogglePhone: () => { if (gameStarted && !hud.menuOpen && !customsGarage.isOpen) smartphone.toggle(); },
+    onToggleWeapons: () => { if (gameStarted && !hud.menuOpen && !customsGarage.isOpen) weapons.setWheelOpen(!weapons.wheelOpen); },
+    onCycleCamera: () => { if (gameStarted) hud.showBanner('CAMERA', player.cycleCamera(), 'stunt', 1.4); },
+    onRepair: () => { if (gameStarted) repairOrSpawnFresh(); },
+    onCycleWeather: () => { if (gameStarted) hud.showBanner('ATMOSPHERE', env.cyclePreset(), 'stunt', 1.8); },
+    onCycleRadio: () => { if (gameStarted) hud.showBanner('LONDON RADIO', audio.cycleRadio(), 'stunt', 1.6); },
+    onToggleMenu: () => {
+      if (gameStarted && !customsGarage.isOpen && !photoMode.active) {
+        hud.setMenuOpen(!hud.menuOpen, player, worldSys, missionMgr);
+      }
+    },
+    onHorn: () => {
+      if (!gameStarted || !player.vehicle) return;
+      audio.playHorn(player.vehicle.type === 'bus');
+      if (dynEvents.duelChallenger && Math.hypot(dynEvents.duelChallenger.vehicle.pos.x - player.pos.x, dynEvents.duelChallenger.vehicle.pos.z - player.pos.z) < 16) {
+        dynEvents.acceptStreetDuel(player);
+      }
+    },
+    onSiren: () => {
+      if (gameStarted && player.vehicle && player.vehicle.type === 'police') {
+        player.vehicle.sirenOn = !player.vehicle.sirenOn;
+      }
+    },
+    onToggleCrouch: () => {
+      if (gameStarted && !player.vehicle && !player.ridingTube) player.crouching = !player.crouching;
+    },
+    onFireStart: () => {
+      if (!gameStarted || hud.menuOpen || customsGarage.isOpen || photoMode.active || weapons.wheelOpen) return;
+      if (weapons.getActive().id === 'unarmed') {
+        if (!player.vehicle) weapons.fire(player);
+      } else {
+        weapons.firing = true;
+        weapons.fire(player);
+      }
+    },
+    onFireEnd: () => { weapons.firing = false; },
+    onTouchUnlockAudio: () => { if (gameStarted) audio.unlock(); },
+    isPhotoMode: () => photoMode.active,
+  });
+  hud.bindSettings(player, mobileControls);
+
   let mDownX = 0, mDownY = 0;
   window.addEventListener('mousedown', (e) => {
     if (!gameStarted || hud.menuOpen || customsGarage.isOpen || photoMode.active || weapons.wheelOpen) return;
@@ -516,31 +562,37 @@ async function boot() {
     keys[e.code] = false;
     if (e.code === 'KeyZ') weapons.setWheelOpen(false);
   });
-  window.addEventListener('resize', () => {
+  const handleResize = () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
     env.resize(window.innerWidth, window.innerHeight);
-  });
+  };
+  window.addEventListener('resize', handleResize);
+  window.addEventListener('orientationchange', () => setTimeout(handleResize, 160));
 
   setProgress(100, 'Imperial College London (SW7) — All GTA VI Expansion Systems Armed!');
   btnPlay.classList.remove('hidden');
 
   window.__IMPERIAL_GAME__ = {
     player, vehicleMgr, crashSys, policeTactics, worldSys, missionMgr, customsGarage,
-    smartphone, weapons, saveMgr, dynEvents, policeRadio, photoMode, gamepad, env, hud,
+    smartphone, weapons, saveMgr, dynEvents, policeRadio, photoMode, gamepad, mobileControls, env, hud,
   };
 
   function startExperience() {
     if (gameStarted) return;
     gameStarted = true;
     audio.init();
+    audio.unlock();
     loadingScreen.style.opacity = '0';
     setTimeout(() => loadingScreen.classList.add('hidden'), 520);
     hud.showHUD();
-    const msg = loadedSave
-      ? `Welcome back (£${player.cash.toLocaleString()} loaded)! Ride the Superbike, fly the Hyde Park Chopper, or hold [Z] for C4/EMP!`
-      : 'Ride the Superbike, fly the Hyde Park Helicopter, enter Royal Albert Hall, or hold [Z] for C4 & EMP!';
+    const isTouch = mobileControls.isActive();
+    const msg = isTouch
+      ? 'Left thumb to move/steer, drag screen to look, tap top icons for Phone, Weapons & Map!'
+      : loadedSave
+        ? `Welcome back (£${player.cash.toLocaleString()} loaded)! Ride the Superbike, fly the Hyde Park Chopper, or hold [Z] for C4/EMP!`
+        : 'Ride the Superbike, fly the Hyde Park Helicopter, enter Royal Albert Hall, or hold [Z] for C4 & EMP!';
     hud.showBanner('GRAND THEFT IMPERIAL', msg, 'mission', 5.2);
   }
   btnPlay.addEventListener('click', startExperience);
@@ -564,6 +616,10 @@ async function boot() {
       return;
     }
 
+    // Sync Mobile Multi-Touch Overlay visibility & contextual buttons (auto-hides during modals!)
+    const modalOpen = photoMode.active || hud.menuOpen || customsGarage.isOpen || smartphone.isOpen || weapons.wheelOpen;
+    mobileControls.syncUI({ player, weapons, missionMgr, dynEvents, vehicleMgr, manifest, modalOpen });
+
     // Freeze-Frame Photo Mode [K]!
     if (photoMode.active) {
       photoMode.update(rawDt, keys);
@@ -581,6 +637,16 @@ async function boot() {
       env.render();
       return;
     }
+
+    // Apply Smooth Mobile Touch-Drag Camera Look (clamped & damped!)
+    const mobLook = mobileControls.consumeLook();
+    if (Math.abs(mobLook.dx) > 0.01 || Math.abs(mobLook.dy) > 0.01) {
+      const sens = player.settings ? player.settings.mouseSens : 1.0;
+      player.targetCamYawOffset -= mobLook.dx * 0.0046 * sens;
+      player.targetCamPitch = THREE.MathUtils.clamp(player.targetCamPitch + mobLook.dy * 0.0036 * sens, 0.06, 0.88);
+      player.lastMouseTime = performance.now();
+    }
+    const mob = mobileControls.getInput();
 
     // Poll PlayStation / Xbox Controller (Web Gamepad API)!
     const gp = gamepad.poll();
@@ -610,12 +676,12 @@ async function boot() {
       const v = player.vehicle;
       const kbThrottle = (keys['KeyW'] || keys['ArrowUp'] ? 1 : 0) - (keys['KeyS'] || keys['ArrowDown'] ? 1 : 0);
       const kbSteer = (keys['KeyA'] || keys['ArrowLeft'] ? 1 : 0) - (keys['KeyD'] || keys['ArrowRight'] ? 1 : 0);
-      throttle = gp && Math.abs(gp.throttle) > 0.08 ? gp.throttle : kbThrottle;
-      const steer = gp && Math.abs(gp.steer) > 0.05 ? gp.steer : kbSteer;
-      const handbrake = !!keys['Space'] || (gp && gp.handbrake);
-      const nitro = !!(keys['ShiftLeft'] || keys['ShiftRight']) || (gp && gp.nitro);
-      const climb = (keys['Space'] || keys['ShiftLeft'] || (gp && gp.climbUp) ? 1 : 0)
-        - (keys['ControlLeft'] || keys['KeyX'] || keys['KeyC'] || (gp && gp.climbDown) ? 1 : 0);
+      throttle = gp && Math.abs(gp.throttle) > 0.08 ? gp.throttle : mob.throttle !== 0 ? mob.throttle : kbThrottle;
+      const steer = gp && Math.abs(gp.steer) > 0.05 ? gp.steer : Math.abs(mob.steer) > 0.02 ? mob.steer : kbSteer;
+      const handbrake = !!keys['Space'] || (gp && gp.handbrake) || mob.handbrake;
+      const nitro = !!(keys['ShiftLeft'] || keys['ShiftRight']) || (gp && gp.nitro) || mob.nitro;
+      const climb = (keys['Space'] || keys['ShiftLeft'] || (gp && gp.climbUp) || mob.climb > 0 ? 1 : 0)
+        - (keys['ControlLeft'] || keys['KeyX'] || keys['KeyC'] || (gp && gp.climbDown) || mob.climb < 0 ? 1 : 0);
 
       vehicleMgr.stepVehiclePhysics(v, dt, { throttle, steer, handbrake, nitro, climb }, simTime);
       driftAmount = v.driftAmount;
@@ -643,7 +709,7 @@ async function boot() {
         Space: keys['Space'] || gp.handbrake,
         ShiftLeft: keys['ShiftLeft'] || gp.nitro,
       } : keys;
-      player.updateOnFoot(dt, footKeys);
+      player.updateOnFoot(dt, footKeys, mob);
       if (player.freefalling && !player.parachuting) {
         promptText = '🪂 FREEFALLING — PRESS [SPACE] TO DEPLOY PARACHUTE!';
       } else if (player.parachuting) {

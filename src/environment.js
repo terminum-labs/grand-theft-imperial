@@ -215,7 +215,9 @@ export class EnvironmentSystem {
     this.scene = scene;
     this.camera = camera;
     this.audio = audio;
-    this.maxAnisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
+    this.isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '')
+      || ((navigator.maxTouchPoints || 0) > 1 && Math.min(window.innerWidth, window.innerHeight) < 900);
+    this.maxAnisotropy = Math.min(this.isMobile ? 8 : 16, renderer.capabilities.getMaxAnisotropy());
 
     this.currentPresetKey = 'sunset';
     this.preset = WEATHER_PRESETS.sunset;
@@ -276,10 +278,10 @@ export class EnvironmentSystem {
     this.fog = new THREE.FogExp2(0x735562, 0.00088);
     scene.fog = this.fog;
 
-    // WebGL2 4x MSAA Half-Float HDR EffectComposer (razor-sharp antialiasing + HDR Bloom!)
+    // WebGL2 4x MSAA Half-Float HDR EffectComposer on desktop (lightweight samples:0 fallback on mobile GPUs!)
     const msaaRT = new THREE.WebGLRenderTarget(window.innerWidth, window.innerHeight, {
-      type: THREE.HalfFloatType,
-      samples: 4,
+      type: this.isMobile ? THREE.UnsignedByteType : THREE.HalfFloatType,
+      samples: this.isMobile ? 0 : 4,
     });
     this.composer = new EffectComposer(renderer, msaaRT);
     this.composer.addPass(new RenderPass(scene, camera));
@@ -312,7 +314,7 @@ export class EnvironmentSystem {
 
     this._buildStreakedRain();
     this._buildAtmosphericMotes();
-    this.setQuality('balanced');
+    this.setQuality(this.isMobile ? 'mobile' : 'balanced');
     this.applyPreset('sunset');
   }
 
@@ -731,6 +733,11 @@ export class EnvironmentSystem {
       this.renderer.setPixelRatio(Math.min(dpr, 1.0));
       this.useComposer = false;
       this.sunLight.shadow.mapSize.set(1024, 1024);
+    } else if (mode === 'mobile') {
+      // Crisp mobile preset: native WebGL antialiasing + 1.5x DPR + PBR/IBL/puddles/parallax at 60 FPS!
+      this.renderer.setPixelRatio(Math.min(dpr, 1.5));
+      this.useComposer = false;
+      this.sunLight.shadow.mapSize.set(1024, 1024);
     } else if (mode === 'balanced') {
       this.renderer.setPixelRatio(Math.min(dpr, 1.25));
       this.useComposer = true;
@@ -753,7 +760,7 @@ export class EnvironmentSystem {
 
   /** Crisp 3D Diagonal Falling Rain Streaks (LineSegments — replaces blocky square dot particles!) */
   _buildStreakedRain() {
-    const count = 1800;
+    const count = this.isMobile ? 700 : 1800;
     const pos = new Float32Array(count * 6);
     for (let i = 0; i < count; i++) {
       const rx = (Math.random() - 0.5) * 110;
@@ -778,7 +785,7 @@ export class EnvironmentSystem {
 
   /** Floating Golden-Hour Sunlit Atmospheric Dust Motes & Drifting Park Pollen! */
   _buildAtmosphericMotes() {
-    const count = 280;
+    const count = this.isMobile ? 90 : 280;
     const pos = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
       pos[i * 3 + 0] = (Math.random() - 0.5) * 76;

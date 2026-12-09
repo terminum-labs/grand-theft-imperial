@@ -49,6 +49,27 @@ export class PhotoMode {
       this.yaw -= e.movementX * 0.004;
       this.pitch = THREE.MathUtils.clamp(this.pitch - e.movementY * 0.004, -1.35, 1.35);
     });
+    let touchLast = null;
+    if (this.canvas) {
+      this.canvas.addEventListener('touchstart', (e) => {
+        if (!this.active || !e.changedTouches[0]) return;
+        touchLast = { id: e.changedTouches[0].identifier, x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+      }, { passive: true });
+      this.canvas.addEventListener('touchmove', (e) => {
+        if (!this.active || !touchLast) return;
+        for (const t of e.changedTouches) {
+          if (t.identifier === touchLast.id) {
+            const dx = THREE.MathUtils.clamp(t.clientX - touchLast.x, -45, 45);
+            const dy = THREE.MathUtils.clamp(t.clientY - touchLast.y, -45, 45);
+            touchLast.x = t.clientX;
+            touchLast.y = t.clientY;
+            this.yaw -= dx * 0.005;
+            this.pitch = THREE.MathUtils.clamp(this.pitch - dy * 0.005, -1.35, 1.35);
+          }
+        }
+      }, { passive: true });
+      this.canvas.addEventListener('touchend', () => { touchLast = null; }, { passive: true });
+    }
 
     if (this.fovSlider) {
       this.fovSlider.oninput = () => {

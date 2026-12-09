@@ -69,6 +69,8 @@ export class WeaponSystem {
         this.setWheelOpen(false);
       };
     });
+    const closeBtn = document.getElementById('btn-wheel-close');
+    if (closeBtn) closeBtn.onclick = () => this.setWheelOpen(false);
   }
 
   getActive() { return WEAPONS[this.activeIdx]; }

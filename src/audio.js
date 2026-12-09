@@ -22,14 +22,25 @@ export class AudioEngine {
     this.radioTimer = 0;
   }
 
+  /** Safe iOS Safari / Android Chrome AudioContext unlock & interrupted-state recovery */
+  unlock() {
+    if (!this.initialized) return;
+    if (this.ctx && this.ctx.state !== 'running') {
+      try { this.ctx.resume(); } catch (_) {}
+    }
+  }
+
   init() {
     if (this.initialized) {
-      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      this.unlock();
       return;
     }
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     this.ctx = new AC();
+    if (this.ctx.state !== 'running') {
+      try { this.ctx.resume(); } catch (_) {}
+    }
     this.master = this.ctx.createGain();
     this.master.gain.value = 0.48;
     this.master.connect(this.ctx.destination);

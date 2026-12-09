@@ -554,12 +554,16 @@ export class PlayerController {
     if (r.handR) r.handR.rotation.x = L(r.handR.rotation.x, handRX, 20);
   }
 
-  updateOnFoot(dt, keys) {
-    const moveFwd = (keys['KeyW'] || keys['ArrowUp'] ? 1 : 0) - (keys['KeyS'] || keys['ArrowDown'] ? 1 : 0);
-    const moveRight = (keys['KeyD'] || keys['ArrowRight'] ? 1 : 0) - (keys['KeyA'] || keys['ArrowLeft'] ? 1 : 0);
-    const sprint = !!(keys['ShiftLeft'] || keys['ShiftRight']);
+  updateOnFoot(dt, keys, analog = null) {
+    const kbFwd = (keys['KeyW'] || keys['ArrowUp'] ? 1 : 0) - (keys['KeyS'] || keys['ArrowDown'] ? 1 : 0);
+    const kbRight = (keys['KeyD'] || keys['ArrowRight'] ? 1 : 0) - (keys['KeyA'] || keys['ArrowLeft'] ? 1 : 0);
+    const useAnalog = analog && (Math.abs(analog.moveFwd) > 0.01 || Math.abs(analog.moveRight) > 0.01);
+    const moveFwd = useAnalog ? analog.moveFwd : kbFwd;
+    const moveRight = useAnalog ? analog.moveRight : kbRight;
+    const analogScale = useAnalog ? Math.min(1, Math.hypot(moveFwd, moveRight)) : 1.0;
+    const sprint = !!(keys['ShiftLeft'] || keys['ShiftRight'] || (analog && analog.sprint));
 
-    // Smoothly damp mouse orbit inputs so screen movement is always silky & controlled
+    // Smoothly damp mouse/touch orbit inputs so screen movement is always silky & controlled
     const camBlend = 1 - Math.exp(-14 * dt);
     this.camYawOffset = THREE.MathUtils.lerp(this.camYawOffset, this.targetCamYawOffset, camBlend);
     this.camPitch = THREE.MathUtils.lerp(this.camPitch, this.targetCamPitch, camBlend);
@@ -570,7 +574,8 @@ export class PlayerController {
     let dx = fx * moveFwd + rx * moveRight;
     let dz = fz * moveFwd + rz * moveRight;
 
-    const speed = this.parachuting ? 15.5 : this.freefalling ? 11.0 : this.crouching ? 3.2 : sprint ? 10.2 : 5.4;
+    const baseSpeed = this.parachuting ? 15.5 : this.freefalling ? 11.0 : this.crouching ? 3.2 : sprint ? 10.2 : 5.4;
+    const speed = (this.parachuting || this.freefalling) ? baseSpeed : baseSpeed * Math.max(0.35, analogScale);
     if (this.parachuting) {
       dx += fx * 0.65; dz += fz * 0.65;
     }
@@ -606,7 +611,7 @@ export class PlayerController {
     }
 
     const floorY = this._getFloorHeight(this.pos.x, this.pos.z, this.pos.y);
-    if (keys['Space']) {
+    if (keys['Space'] || (analog && analog.jump)) {
       if (this.grounded) { this.velY = 7.6; this.grounded = false; }
       else if (!this.parachuting && this.pos.y > floorY + 5.5) this.deployParachute();
     }

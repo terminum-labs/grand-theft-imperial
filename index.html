@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#070a10" />
   <meta name="description" content="Grand Theft Imperial — Open-world 3D Blender & WebGL sandbox set across Imperial College London, Exhibition Road, Royal Albert Hall, Natural History Museum & Hyde Park (SW7)." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23003e74'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='34' fill='%23fbbf24'%3EGTI%3C/text%3E%3C/svg%3E" />
   <title>GRAND THEFT IMPERIAL — South Kensington, London SW7</title>
@@ -23,7 +27,7 @@
       </div>
       <div id="loading-status">Loading High-Res South Kensington World &amp; Deformable Vehicle Fleet...</div>
       <button id="btn-play" class="hidden">ENTER IMPERIAL COLLEGE</button>
-      <div class="controls-preview">
+      <div class="controls-preview desktop-only-controls">
         <span><b>WASD / Arrows</b> Move &amp; Drive</span>
         <span><b>F</b> Enter / Bail Out</span>
         <span><b>Space</b> Drift / Jump</span>
@@ -38,6 +42,12 @@
         <span><b>T</b> Weather</span>
         <span><b>R</b> Radio</span>
         <span><b>M</b> Map &amp; Missions</span>
+      </div>
+      <div class="controls-preview mobile-only-controls">
+        <span><b>Left Thumb</b> Joystick / Steer</span>
+        <span><b>Drag Screen</b> Look Camera</span>
+        <span><b>Right Thumb</b> Gas, Drift, Jump &amp; Fire</span>
+        <span><b>Top Bar</b> Phone, Weapons, Cam &amp; Map</span>
       </div>
     </div>
   </div>
@@ -73,9 +83,12 @@
     <div id="weapon-crosshair" class="hidden"></div>
     <div id="hit-marker" class="hidden"></div>
 
-    <!-- Slow-Mo GTA Radial Weapon & Gadget Wheel (Hold [Z]) -->
+    <!-- Slow-Mo GTA Radial Weapon & Gadget Wheel (Hold [Z] or Tap 🔫) -->
     <div id="weapon-wheel" class="hidden">
-      <div class="wheel-title">SW7 ARSENAL &bull; CLICK OR [1-4]</div>
+      <div class="wheel-header">
+        <div class="wheel-title">SW7 ARSENAL &bull; TAP OR [1-4]</div>
+        <button id="btn-wheel-close" type="button" aria-label="Close Weapon Wheel">&times;</button>
+      </div>
       <div class="wheel-grid">
         <button class="wheel-slot active" data-idx="0"><b>[1] UNARMED</b><span>Cruise &amp; Parkour</span></button>
         <button class="wheel-slot" data-idx="1"><b>[2] SW7 CARBINE</b><span>Tyre-Popper &amp; Drive-By</span></button>
@@ -145,6 +158,86 @@
 
     <div id="camera-flash"></div>
     <div id="police-vignette"></div>
+
+    <!-- Full Multi-Touch Mobile Controls Overlay (Auto-Shown on Phones & Tablets) -->
+    <div id="mobile-controls" class="hidden" aria-label="Mobile Touch Controls">
+      <!-- Compact Top Utility Strip -->
+      <div id="mob-top-bar">
+        <button id="mob-top-phone" class="mob-pill" type="button" title="Imperial Smartphone">📱</button>
+        <button id="mob-top-weapons" class="mob-pill" type="button" title="Weapon Wheel">🔫</button>
+        <button id="mob-top-cam" class="mob-pill" type="button" title="Cycle Camera">📷</button>
+        <button id="mob-top-repair" class="mob-pill" type="button" title="Repair / Fresh Supercar">🔧</button>
+        <button id="mob-top-weather" class="mob-pill" type="button" title="Weather">🌤</button>
+        <button id="mob-top-radio" class="mob-pill" type="button" title="London Radio">📻</button>
+        <button id="mob-top-menu" class="mob-pill accent" type="button" title="Map &amp; Missions">☰</button>
+      </div>
+
+      <!-- Subtle Dismissible Portrait Orientation Tip -->
+      <div id="mob-rotate-hint" class="hidden">
+        <span>↻ Rotate to landscape for wider driving view</span>
+        <button id="mob-rotate-dismiss" type="button" aria-label="Dismiss">&times;</button>
+      </div>
+
+      <!-- Floating Golden Contextual Action Pill (Mission Rings, Tower Lift, Union Bar, Street Duel) -->
+      <button id="mob-btn-action" class="hidden" type="button">★ ACTION</button>
+
+      <!-- ON-FOOT LEFT: Virtual Analog Thumbstick (push to edge to Sprint!) -->
+      <div id="mob-foot-left">
+        <div id="mob-joy-zone">
+          <div id="mob-joy-base">
+            <div id="mob-joy-knob"></div>
+            <span class="joy-sprint-tag">SPRINT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ON-FOOT RIGHT: Ergonomic Thumb-Arc Combat & Parkour Cluster -->
+      <div id="mob-foot-right">
+        <button id="mob-btn-c4-foot" class="mob-btn danger hidden" type="button">💣 BLOW</button>
+        <div class="mob-foot-row-top">
+          <button id="mob-btn-enter" class="mob-btn" type="button">ENTER</button>
+          <button id="mob-btn-crouch" class="mob-btn" type="button">CROUCH</button>
+        </div>
+        <div class="mob-foot-row-bot">
+          <button id="mob-btn-jump" class="mob-btn medium" type="button">JUMP</button>
+          <button id="mob-btn-fire" class="mob-btn primary-circle" type="button">PUNCH</button>
+        </div>
+      </div>
+
+      <!-- VEHICLE LEFT: Slide-Friendly Smooth Steering Pad -->
+      <div id="mob-drive-left" class="hidden">
+        <div id="mob-steer-pad">
+          <div id="mob-steer-left" class="steer-half">&#9664;</div>
+          <div id="mob-steer-right" class="steer-half">&#9654;</div>
+        </div>
+        <div class="mob-drive-aux-left">
+          <button id="mob-btn-horn" class="mob-btn sm" type="button">📯 HORN</button>
+          <button id="mob-btn-siren" class="mob-btn sm siren hidden" type="button">🚨 SIREN</button>
+        </div>
+      </div>
+
+      <!-- VEHICLE RIGHT: Gas, Brake/Rev, Nitro/Climb, Drift/Descend, Drive-By & Exit -->
+      <div id="mob-drive-right" class="hidden">
+        <div class="mob-drive-aux-right">
+          <button id="mob-btn-c4-drive" class="mob-btn sm danger hidden" type="button">💣 C4</button>
+          <button id="mob-btn-drive-fire" class="mob-btn sm fire hidden" type="button">FIRE</button>
+          <button id="mob-btn-exit-veh" class="mob-btn sm exit" type="button">EXIT</button>
+        </div>
+        <div class="mob-drive-mid">
+          <button id="mob-btn-drift" class="mob-btn med amber" type="button">DRIFT</button>
+          <button id="mob-btn-nitro" class="mob-btn med cyan" type="button">NITRO</button>
+        </div>
+        <div class="mob-pedals">
+          <button id="mob-btn-brake" class="mob-pedal brake" type="button">BRAKE</button>
+          <button id="mob-btn-gas" class="mob-pedal gas" type="button">GAS</button>
+        </div>
+      </div>
+
+      <!-- PICCADILLY LINE TUBE TRAIN MODE -->
+      <div id="mob-tube-bar" class="hidden">
+        <button id="mob-btn-exit-tube" class="mob-btn tube-exit" type="button">🚇 EXIT PICCADILLY LINE TUBE</button>
+      </div>
+    </div>
   </div>
 
   <!-- GTA VI Interactive Imperial Smartphone (Toggle with [P]) -->
@@ -262,6 +355,10 @@
               <label class="setting-toggle">
                 <input id="set-fps" type="checkbox" />
                 <span>Show Live FPS Counter</span>
+              </label>
+              <label class="setting-toggle">
+                <input id="set-touch" type="checkbox" />
+                <span>Touch Controls Overlay</span>
               </label>
             </div>
           </div>
